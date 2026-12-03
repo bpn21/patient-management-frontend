@@ -1,44 +1,34 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { PatientPayload, PatientService } from '../../services/patient.service';
+import { Component, EventEmitter, inject, Input, OnInit, Output, signal } from '@angular/core';
+import { Patient, PatientPayload, PatientService } from '../../services/patient.service';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-patient-form',
-  imports: [ReactiveFormsModule, RouterLink, FormsModule],
+  imports: [ReactiveFormsModule, FormsModule],
   standalone: true, // does not belong to ngModule, manages its own dependencies via imports.
   templateUrl: './patient-form.html',
   styleUrl: './patient-form.scss',
 })
 export class PatientForm implements OnInit {
   private fb = inject(FormBuilder);
-  private route = inject(ActivatedRoute);
-  private router = inject(Router);
   private patientService = inject(PatientService);
+
+  @Input() patient: Patient | null = null;
+  @Output() saved = new EventEmitter<void>();
+  @Output() cancelled = new EventEmitter<void>();
 
   isSubmiting = signal<boolean>(false);
   error = signal<string | null>(null);
-  patientId = signal<number | null>(null);
 
   ngOnInit(): void {
-    const idParam = this.route.snapshot.paramMap.get('id');
-    if (idParam) {
-      const id = Number(idParam);
-      if (!Number.isNaN(id)) {
-        this.patientId.set(id);
-        this.patientService.getPatientId(id).subscribe({
-          next: (patient) => {
-            this.form.patchValue({
-              name: patient.name,
-              age: patient.age,
-              blood_group: patient.blood_group ?? '',
-              check_datetime: patient.check_datetime ? patient.check_datetime.slice(0, 16) : '',
-              notes: patient.notes ?? '',
-            });
-          },
-          error: (err) => this.error.set(err.message || 'Failed to load patient.'),
-        });
-      }
+    if (this.patient) {
+      this.form.patchValue({
+        name: this.patient.name,
+        age: this.patient.age,
+        blood_group: this.patient.blood_group ?? '',
+        check_datetime: this.patient.check_datetime ? this.patient.check_datetime.slice(0, 16) : '',
+        notes: this.patient.notes ?? '',
+      });
     }
   }
 
@@ -68,16 +58,15 @@ export class PatientForm implements OnInit {
       notes: raw.notes || null,
     };
 
-    const id = this.patientId();
     const request$ =
-      id !== null
-        ? this.patientService.updatePatient(id, payload as PatientPayload)
+      this.patient?.id != null
+        ? this.patientService.updatePatient(this.patient.id, payload as PatientPayload)
         : this.patientService.createPatient(payload as PatientPayload);
 
     request$.subscribe({
       next: () => {
         this.isSubmiting.set(false);
-        this.router.navigate(['/patients']);
+        this.saved.emit();
       },
       error: (err) => {
         this.error.set(err.message || 'Failed to save patient.');
