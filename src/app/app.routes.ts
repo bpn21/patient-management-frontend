@@ -10,4 +10,5 @@ export const routes: Routes = [
   },
   { path: 'patients', component: PatientList },
   { path: 'patients/new', component: PatientForm },
+  { path: 'patients/:id/edit', component: PatientForm },
 ];

@@ -2,7 +2,7 @@
   <div class="row justify-content-center mt-4">
     <div class="col-11 col-md-8 col-lg-6">
       <div class="card">
-        <div class="card-header fw-semibold">Add Patient</div>
+        <div class="card-header fw-semibold">{{ patient ? 'Edit Patient' : 'Add Patient' }}</div>
         <div class="card-body">
           <form [formGroup]="form" (ngSubmit)="onSubmit()" class="border" action="" class="row g-3">
             <div class="col-8">
@@ -46,7 +46,9 @@
                 type="datetime-local"
                 class="form-control"
                 formControlName="check_datetime"
-                [class.is-invalid]="form.controls.check_datetime.touched && form.controls.check_datetime.invalid"
+                [class.is-invalid]="
+                  form.controls.check_datetime.touched && form.controls.check_datetime.invalid
+                "
               />
             </div>
             <div class="col-12">

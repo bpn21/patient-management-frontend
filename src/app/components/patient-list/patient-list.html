@@ -30,11 +30,23 @@
             <td>{{ patient.check_datetime }}</td>
             <td>{{ patient.notes }}</td>
             <td>{{ patient.status }}</td>
-            <!-- <td>
-              <a [routerLink]="['/patients', patient.id]">View</a>
-              <a [routerLink]="['/patients', patient.id, 'edit']">Edit</a>
-              <button type="button" (click)="confirmDelete(patient)">Delete</button>
-            </td> -->
+            <td>
+              <div class="d-flex gap-2 text-end justify-content-end">
+                <a [routerLink]="['/patients', patient.id]">View</a>
+                <a
+                  [routerLink]="['/patients', patient.id, 'edit']"
+                  class="btn btn-sm btn-outline-primary"
+                  >Edit</a
+                >
+                <button
+                  type="button"
+                  (click)="confirmDelete(patient)"
+                  class="btn btn-sm btn-outline-danger"
+                >
+                  Delete
+                </button>
+              </div>
+            </td>
           </tr>
         }
       </tbody>

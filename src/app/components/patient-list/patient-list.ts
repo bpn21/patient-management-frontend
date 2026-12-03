@@ -1,12 +1,12 @@
 import { Component, inject, signal, OnInit, computed } from '@angular/core';
-import { PatientService } from '../../services/patient.service';
-import { Router } from '@angular/router';
+import { Patient, PatientService } from '../../services/patient.service';
+import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { JsonPipe } from '@angular/common';
 
 @Component({
   selector: 'app-patient-list',
-  imports: [JsonPipe, FormsModule],
+  imports: [JsonPipe, FormsModule, RouterLink],
   templateUrl: './patient-list.html',
   styleUrl: './patient-list.scss',
 })
@@ -28,5 +28,26 @@ export class PatientList implements OnInit {
 
   ngOnInit(): void {
     this.patientService.loadPatients().subscribe();
+  }
+
+  confirmDelete(patient: Patient): void {
+    if (patient.id == null) return;
+    if (confirm(`Delete patient "${patient.name}"?`)) {
+      this.deletePatient(patient.id);
+    }
+  }
+
+  deletePatient(id: number): void {
+    this.patientService.deletePatient(id).subscribe({
+      error: (err) => console.error('Failed to delete patient:', err),
+    });
+  }
+
+  editPatient(id: number): void {
+    this.router.navigate(['/patients', id, 'edit']);
+  }
+
+  viewPatient(id: number): void {
+    this.router.navigate(['/patients', id]);
   }
 }

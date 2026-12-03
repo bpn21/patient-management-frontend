@@ -1,6 +1,6 @@
-import { Component, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
-import { PatientPayload, PatientService, PatientStatus } from '../../services/patient.service';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { PatientPayload, PatientService } from '../../services/patient.service';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
@@ -10,13 +10,37 @@ import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angu
   templateUrl: './patient-form.html',
   styleUrl: './patient-form.scss',
 })
-export class PatientForm {
+export class PatientForm implements OnInit {
   private fb = inject(FormBuilder);
+  private route = inject(ActivatedRoute);
   private router = inject(Router);
   private patientService = inject(PatientService);
 
   isSubmiting = signal<boolean>(false);
   error = signal<string | null>(null);
+  patientId = signal<number | null>(null);
+
+  ngOnInit(): void {
+    const idParam = this.route.snapshot.paramMap.get('id');
+    if (idParam) {
+      const id = Number(idParam);
+      if (!Number.isNaN(id)) {
+        this.patientId.set(id);
+        this.patientService.getPatientId(id).subscribe({
+          next: (patient) => {
+            this.form.patchValue({
+              name: patient.name,
+              age: patient.age,
+              blood_group: patient.blood_group ?? '',
+              check_datetime: patient.check_datetime ? patient.check_datetime.slice(0, 16) : '',
+              notes: patient.notes ?? '',
+            });
+          },
+          error: (err) => this.error.set(err.message || 'Failed to load patient.'),
+        });
+      }
+    }
+  }
 
   isSubmitted = signal(false);
   form = this.fb.nonNullable.group({
@@ -25,18 +49,15 @@ export class PatientForm {
     blood_group: [''],
     check_datetime: ['', Validators.required],
     notes: '',
-    status: ['Pending' as PatientStatus, [Validators.required]],
+    // status: ['Pending' as PatientStatus, [Validators.required]],
   });
 
   onSubmit(): void {
-    alert('submit');
-    alert(this.form.invalid);
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       // Validation makes forms as touched
       return;
     }
-    alert();
     this.isSubmiting.set(true);
     this.error.set(null);
 
@@ -47,7 +68,13 @@ export class PatientForm {
       notes: raw.notes || null,
     };
 
-    this.patientService.createPatient(payload as PatientPayload).subscribe({
+    const id = this.patientId();
+    const request$ =
+      id !== null
+        ? this.patientService.updatePatient(id, payload as PatientPayload)
+        : this.patientService.createPatient(payload as PatientPayload);
+
+    request$.subscribe({
       next: () => {
         this.isSubmiting.set(false);
         this.router.navigate(['/patients']);
