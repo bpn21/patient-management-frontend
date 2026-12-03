@@ -7,17 +7,20 @@ import { Observable, tap, catchError, throwError } from 'rxjs';
 
 // You can set a signal anywhere—including inside .subscribe()—just like u
 
-interface Patient {
-  id: number;
-  status: 'pending' | 'approved' | 'rejected';
+export type PatientStatus = 'Pending' | 'Checked' | 'Failed';
+export interface Patient {
+  id?: number;
   name: string;
   age: number;
   blood_group?: string | null;
   check_datetime: string;
   notes?: string | null;
+  status?: PatientStatus;
   created_at?: string;
   updated_at?: string;
 }
+
+export type PatientPayload = Omit<Patient, 'id' | 'status' | 'created_at' | 'updated_at'>;
 @Injectable({
   providedIn: 'root',
 })
@@ -36,9 +39,9 @@ export class PatientService {
   readonly statusCount = computed(() => {
     const list = this.patientsSignal();
     return {
-      pending: list.filter((p) => p.status === 'pending').length,
-      approved: list.filter((p) => p.status === 'approved').length,
-      rejected: list.filter((p) => p.status === 'rejected').length,
+      pending: list.filter((p) => p.status === 'Pending').length,
+      checked: list.filter((p) => p.status === 'Checked').length,
+      failed: list.filter((p) => p.status === 'Failed').length,
     };
   });
 
@@ -53,14 +56,14 @@ export class PatientService {
     return this.http.get<Patient>(`${this.baseUrl}/${id}`).pipe(catchError(this.handleError));
   }
 
-  createPatient(payload: Patient): Observable<Patient> {
+  createPatient(payload: PatientPayload): Observable<Patient> {
     return this.http.post<Patient>(this.baseUrl, payload).pipe(
       tap((created) => this.patientsSignal.update((list) => [created, ...list])),
       catchError(this.handleError),
     );
   }
 
-  updatePatient(id: number, payload: Patient): Observable<Patient> {
+  updatePatient(id: number, payload: PatientPayload): Observable<Patient> {
     return this.http.put<Patient>(`${this.baseUrl}/${id}`, payload).pipe(
       tap((updated) =>
         this.patientsSignal.update((p) =>

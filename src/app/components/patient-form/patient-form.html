@@ -1,1 +1,64 @@
-<p>patient-form works!</p>
+<div class="container">
+  <div class="row justify-content-center mt-4">
+    <div class="col-11 col-md-8 col-lg-6">
+      <div class="card">
+        <div class="card-header fw-semibold">Add Patient</div>
+        <div class="card-body">
+          <form [formGroup]="form" (ngSubmit)="onSubmit()" class="border" action="" class="row g-3">
+            <div class="col-8">
+              <label for="name" class="small">First Name</label>
+              <input
+                formControlName="name"
+                type="text"
+                class="form-control"
+                id="name"
+                placeholder="Bipin"
+                [class.is-invalid]="form.controls.name.touched && form.controls.name.invalid"
+              />
+            </div>
+            <div class="col-4">
+              <label for="age" class="small">Age</label>
+              <input
+                formControlName="age"
+                type="number"
+                class="form-control"
+                placeholder="20"
+                [class.is-invalid]="form.controls.age.touched && form.controls.age.invalid"
+              />
+            </div>
+            <div class="col-6">
+              <label for="bloodGroup" class="small">Blood Group</label>
+              <select name="" id="" class="form-control" formControlName="blood_group">
+                <option selected value="">-- Blood Group --</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label for="" class="small">Check Date & Time</label>
+              <input
+                type="datetime-local"
+                class="form-control"
+                formControlName="check_datetime"
+                [class.is-invalid]="form.controls.check_datetime.touched && form.controls.check_datetime.invalid"
+              />
+            </div>
+            <div class="col-12">
+              <label for="" class="small">Notes</label>
+              <textarea class="form-control" name="" id="" formControlName="notes"></textarea>
+            </div>
+            <div>
+              <button class="form-control bg-primary text-white" type="submit">Submit</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
