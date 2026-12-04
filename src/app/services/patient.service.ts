@@ -1,5 +1,5 @@
 import { inject, Injectable, computed, signal } from '@angular/core';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { Observable, tap, catchError, throwError } from 'rxjs';
 
@@ -8,6 +8,14 @@ import { Observable, tap, catchError, throwError } from 'rxjs';
 // You can set a signal anywhere—including inside .subscribe()—just like u
 
 export type PatientStatus = 'Pending' | 'Checked' | 'Failed';
+export interface PatientResponse {
+  items: Patient[];
+  next_cursor: number | null;
+  prev_cursor: number | null;
+  has_next: boolean;
+  has_prev: boolean;
+}
+
 export interface Patient {
   id?: number;
   name: string;
@@ -20,6 +28,12 @@ export interface Patient {
   updated_at?: string;
 }
 
+interface PatientParams {
+  search?: string;
+  cursor?: number;
+  limit: number;
+}
+
 export type PatientPayload = Omit<Patient, 'id' | 'status' | 'created_at' | 'updated_at'>;
 @Injectable({
   providedIn: 'root',
@@ -28,6 +42,12 @@ export class PatientService {
   private http = inject(HttpClient);
   private baseUrl = `${environment.apiUrl}/patients`;
   private patientsSignal = signal<Patient[]>([]);
+  private paginationSignal = signal<Omit<PatientResponse, 'items'>>({
+    next_cursor: null,
+    prev_cursor: null,
+    has_next: false,
+    has_prev: false,
+  });
   private handleError = (error: HttpErrorResponse): Observable<never> => {
     const message =
       error.error?.message || 'An error occurred while communicating with the server.';
@@ -35,6 +55,7 @@ export class PatientService {
   };
 
   readonly patients = this.patientsSignal.asReadonly();
+  readonly pagination = this.paginationSignal.asReadonly();
 
   readonly statusCount = computed(() => {
     const list = this.patientsSignal();
@@ -45,9 +66,26 @@ export class PatientService {
     };
   });
 
-  loadPatients(): Observable<Patient[]> {
-    return this.http.get<Patient[]>(this.baseUrl).pipe(
-      tap((data) => this.patientsSignal.set(data)),
+  loadPatients(
+    search?: string,
+    cursor?: number | null,
+    limit = 5,
+    direction: 'next' | 'prev' = 'next',
+  ): Observable<PatientResponse> {
+    let params = new HttpParams().set('limit', limit).set('direction', direction);
+    if (search) params = params.set('search', search);
+    if (cursor != null) params = params.set('cursor', cursor);
+
+    return this.http.get<PatientResponse>(this.baseUrl, { params }).pipe(
+      tap((data) => {
+        this.patientsSignal.set(data.items);
+        this.paginationSignal.set({
+          next_cursor: data.next_cursor,
+          prev_cursor: data.prev_cursor,
+          has_next: data.has_next,
+          has_prev: data.has_prev,
+        });
+      }),
       catchError(this.handleError),
     );
   }

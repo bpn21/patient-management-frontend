@@ -14,9 +14,14 @@ import { PatientForm } from '../patient-form/patient-form';
 export class PatientList implements OnInit {
   private patientService = inject(PatientService);
   private router = inject(Router);
+  readonly pageSize = 5;
+  readonly pagination = this.patientService.pagination;
+  currentPage = signal(1);
+
   searchTerm = signal('');
   showFormModal = signal(false);
   editingPatient = signal<Patient | null>(null);
+
   filteredPatients = computed(() => {
     const term = this.searchTerm().trim().toLowerCase();
     const all = this.patientService.patients();
@@ -30,7 +35,23 @@ export class PatientList implements OnInit {
   });
 
   ngOnInit(): void {
-    this.patientService.loadPatients().subscribe();
+    this.patientService.loadPatients(this.searchTerm(), null, this.pageSize, 'next').subscribe();
+  }
+
+  nextPage(): void {
+    const { has_next, next_cursor } = this.pagination();
+    if (!has_next || next_cursor == null) return;
+    this.patientService
+      .loadPatients(this.searchTerm(), next_cursor, this.pageSize, 'next')
+      .subscribe();
+  }
+
+  prevPage(): void {
+    const { has_prev, prev_cursor } = this.pagination();
+    if (!has_prev || prev_cursor == null) return;
+    this.patientService
+      .loadPatients(this.searchTerm(), prev_cursor, this.pageSize, 'prev')
+      .subscribe();
   }
 
   confirmDelete(patient: Patient): void {
@@ -63,5 +84,19 @@ export class PatientList implements OnInit {
 
   viewPatient(id: number): void {
     this.router.navigate(['/patients', id]);
+  }
+
+  totalPages = computed(() => Math.ceil(this.filteredPatients().length / this.pageSize));
+
+  pages = computed(() => Array.from({ length: this.totalPages() }, (_, i) => i + 1));
+
+  paginatedPatients = computed(() => {
+    const start = (this.currentPage() - 1) * this.pageSize;
+    return this.filteredPatients().slice(start, start + this.pageSize);
+  });
+
+  goToPage(page: number): void {
+    if (page < 1 || page > this.totalPages()) return;
+    this.currentPage.set(page);
   }
 }

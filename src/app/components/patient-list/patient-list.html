@@ -1,4 +1,7 @@
 <div class="container my-4">
+  <div class="mb-5 text-primary">
+    <h5 class="text-center">Patient Management System</h5>
+  </div>
   <div class="row g-2 align-items-center mb-2">
     <div class="col-12 col-sm-6 col-md">
       <button type="button" class="btn btn-primary" (click)="openAddModal()">Add Patient</button>
@@ -24,7 +27,7 @@
         </tr>
       </thead>
       <tbody>
-        @for (patient of filteredPatients(); track patient.id) {
+        @for (patient of paginatedPatients(); track patient.id) {
           <tr>
             <td>{{ patient.id }}</td>
             <td>{{ patient.name }}</td>
@@ -62,6 +65,31 @@
         }
       </tbody>
     </table>
+    <nav aria-label="Patient list pagination" class="mt-3">
+      <ul class="pagination justify-content-end mb-0">
+        <li class="page-item" [class.disabled]="!pagination().has_prev">
+          <button
+            class="page-link"
+            type="button"
+            [disabled]="!pagination().has_prev"
+            (click)="prevPage()"
+          >
+            Previous
+          </button>
+        </li>
+
+        <li class="page-item" [class.disabled]="!pagination().has_next">
+          <button
+            class="page-link"
+            type="button"
+            [disabled]="!pagination().has_next"
+            (click)="nextPage()"
+          >
+            Next
+          </button>
+        </li>
+      </ul>
+    </nav>
   </div>
 </div>
 
