@@ -14,9 +14,10 @@ import { PatientForm } from '../patient-form/patient-form';
 export class PatientList implements OnInit {
   private patientService = inject(PatientService);
   private router = inject(Router);
-  readonly pageSize = 5;
+  readonly perPaze = 5;
   readonly pagination = this.patientService.pagination;
   currentPage = signal(1);
+  toggle = <'table' | 'card'>'table';
 
   searchTerm = signal('');
   showFormModal = signal(false);
@@ -35,14 +36,14 @@ export class PatientList implements OnInit {
   });
 
   ngOnInit(): void {
-    this.patientService.loadPatients(this.searchTerm(), null, this.pageSize, 'next').subscribe();
+    this.patientService.loadPatients(this.searchTerm(), null, this.perPaze, 'next').subscribe();
   }
 
   nextPage(): void {
     const { has_next, next_cursor } = this.pagination();
     if (!has_next || next_cursor == null) return;
     this.patientService
-      .loadPatients(this.searchTerm(), next_cursor, this.pageSize, 'next')
+      .loadPatients(this.searchTerm(), next_cursor, this.perPaze, 'next')
       .subscribe();
   }
 
@@ -50,7 +51,7 @@ export class PatientList implements OnInit {
     const { has_prev, prev_cursor } = this.pagination();
     if (!has_prev || prev_cursor == null) return;
     this.patientService
-      .loadPatients(this.searchTerm(), prev_cursor, this.pageSize, 'prev')
+      .loadPatients(this.searchTerm(), prev_cursor, this.perPaze, 'prev')
       .subscribe();
   }
 
@@ -86,13 +87,13 @@ export class PatientList implements OnInit {
     this.router.navigate(['/patients', id]);
   }
 
-  totalPages = computed(() => Math.ceil(this.filteredPatients().length / this.pageSize));
+  totalPages = computed(() => Math.ceil(this.filteredPatients().length / this.perPaze));
 
   pages = computed(() => Array.from({ length: this.totalPages() }, (_, i) => i + 1));
 
   paginatedPatients = computed(() => {
-    const start = (this.currentPage() - 1) * this.pageSize;
-    return this.filteredPatients().slice(start, start + this.pageSize);
+    const start = (this.currentPage() - 1) * this.perPaze;
+    return this.filteredPatients().slice(start, start + this.perPaze);
   });
 
   goToPage(page: number): void {

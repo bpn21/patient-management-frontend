@@ -69,10 +69,10 @@ export class PatientService {
   loadPatients(
     search?: string,
     cursor?: number | null,
-    limit = 5,
+    per_page = 5,
     direction: 'next' | 'prev' = 'next',
   ): Observable<PatientResponse> {
-    let params = new HttpParams().set('limit', limit).set('direction', direction);
+    let params = new HttpParams().set('per_page', per_page).set('direction', direction);
     if (search) params = params.set('search', search);
     if (cursor != null) params = params.set('cursor', cursor);
 
