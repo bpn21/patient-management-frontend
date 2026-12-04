@@ -66,10 +66,10 @@
 </div>
 
 @if (showFormModal()) {
-  <div class="modal d-block" role="dialog" (click)="closeFormModal()">
+  <div class="modal d-block shadow-lg" role="dialog" (click)="closeFormModal()">
     <div class="modal-dialog modal-dialog-centered" (click)="$event.stopPropagation()">
       <div class="modal-content">
-        <div class="modal-header">
+        <div class="modal-header bg-primary text-white small">
           <h5 class="modal-title">{{ editingPatient() ? 'Edit Patient' : 'Add Patient' }}</h5>
           <button
             type="button"
