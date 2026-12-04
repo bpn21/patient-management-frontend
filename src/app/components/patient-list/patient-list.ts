@@ -1,25 +1,32 @@
 import { Component, inject, signal, OnInit, computed } from '@angular/core';
 import { Patient, PatientService } from '../../services/patient.service';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { JsonPipe } from '@angular/common';
 import { PatientForm } from '../patient-form/patient-form';
+import { NgTable, NgTableColumn } from '../ng-table/ng-table';
 
 @Component({
   selector: 'app-patient-list',
-  imports: [JsonPipe, FormsModule, RouterLink, PatientForm],
+  imports: [FormsModule, RouterLink, PatientForm, NgTable],
   templateUrl: './patient-list.html',
   styleUrl: './patient-list.scss',
 })
 export class PatientList implements OnInit {
   private patientService = inject(PatientService);
-  private router = inject(Router);
   readonly perPaze = 5;
   readonly pagination = this.patientService.pagination;
-  currentPage = signal(1);
-  toggle = <'table' | 'card'>'table';
+
+  columns: NgTableColumn[] = [
+    { name: 'id', label: 'ID', field: 'id' },
+    { name: 'name', label: 'Name', field: 'name' },
+    { name: 'age', label: 'Age', field: 'age' },
+    { name: 'blood_group', label: 'Blood Group', field: 'blood_group' },
+    { name: 'check_datetime', label: 'Check Date', field: 'check_datetime' },
+    { name: 'status', label: 'Status', field: 'status' },
+  ];
 
   searchTerm = signal('');
+  isGrid = signal(false);
   showFormModal = signal(false);
   editingPatient = signal<Patient | null>(null);
 
@@ -81,23 +88,5 @@ export class PatientList implements OnInit {
   closeFormModal(): void {
     this.showFormModal.set(false);
     this.editingPatient.set(null);
-  }
-
-  viewPatient(id: number): void {
-    this.router.navigate(['/patients', id]);
-  }
-
-  totalPages = computed(() => Math.ceil(this.filteredPatients().length / this.perPaze));
-
-  pages = computed(() => Array.from({ length: this.totalPages() }, (_, i) => i + 1));
-
-  paginatedPatients = computed(() => {
-    const start = (this.currentPage() - 1) * this.perPaze;
-    return this.filteredPatients().slice(start, start + this.perPaze);
-  });
-
-  goToPage(page: number): void {
-    if (page < 1 || page > this.totalPages()) return;
-    this.currentPage.set(page);
   }
 }

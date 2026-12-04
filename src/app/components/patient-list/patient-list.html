@@ -1,10 +1,12 @@
 <div class="container my-4">
-  <div class="mb-5 text-primary">
-    <h5 class="text-center">Patient Management System</h5>
-  </div>
-  <div class="row g-2 align-items-center mb-2">
-    <div class="col-12 col-sm-6 col-md">
+  <div class="row g-2 align-items-center mb-3">
+    <div class="col-md">
       <button type="button" class="btn btn-primary" (click)="openAddModal()">Add Patient</button>
+    </div>
+    <div class="col-auto">
+      <button type="button" class="btn btn-outline-secondary" (click)="isGrid.set(!isGrid())">
+        {{ isGrid() ? 'Table' : 'Grid' }}
+      </button>
     </div>
     <div class="col-12 col-sm-6 col-md-3">
       <div class="input-group">
@@ -12,121 +14,54 @@
       </div>
     </div>
   </div>
-  @if (toggle == 'table') {
-    <div class="row justify-content-end">
-      <button class="btn btn-primary col-3 mb-2" type="button" (click)="toggle = 'card'">
-        Grid
-      </button>
-    </div>
-    <div class="table-responsive">
-      <table class="table">
-        <thead class="table-primary">
-          <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Age</th>
-            <th class="text-truncate">Blood Group</th>
-            <th class="text-truncate">Check Date</th>
-            <th>Notes</th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (patient of paginatedPatients(); track patient.id) {
-            <tr>
-              <td>{{ patient.id }}</td>
-              <td>{{ patient.name }}</td>
-              <td>{{ patient.age }}</td>
-              <td>{{ patient.blood_group }}</td>
-              <td>{{ patient.check_datetime }}</td>
-              <td>{{ patient.notes }}</td>
-              <td>{{ patient.status }}</td>
-              <td>
-                <div class="row g-2 justify-content-end align-items-center">
-                  <div class="col-auto">
-                    <a [routerLink]="['/patients', patient.id]">View</a>
-                  </div>
-                  <div class="col-auto">
-                    <button
-                      type="button"
-                      (click)="openEditModal(patient)"
-                      class="btn btn-sm btn-outline-primary"
-                    >
-                      Edit
-                    </button>
-                  </div>
-                  <div class="col-auto">
-                    <button
-                      type="button"
-                      (click)="confirmDelete(patient)"
-                      class="btn btn-sm btn-outline-danger"
-                    >
-                      Delete
-                    </button>
-                  </div>
-                </div>
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
-      <nav aria-label="Patient list pagination" class="mt-3">
-        <ul class="pagination justify-content-end mb-0">
-          <li class="page-item" [class.disabled]="!pagination().has_prev">
-            <button
-              class="page-link"
-              type="button"
-              [disabled]="!pagination().has_prev"
-              (click)="prevPage()"
-            >
-              Previous
-            </button>
-          </li>
 
-          <li class="page-item" [class.disabled]="!pagination().has_next">
-            <button
-              class="page-link"
-              type="button"
-              [disabled]="!pagination().has_next"
-              (click)="nextPage()"
-            >
-              Next
-            </button>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  } @else {
-    <div class="row justify-content-end">
-      <button class="btn btn-primary col-3 mb-2" type="button" (click)="toggle = 'table'">
-        Table
-      </button>
-    </div>
-    <div class="row g-3">
-      @for (patient of paginatedPatients(); track patient.id) {
-        <div class="col-3 h-100">
-          <div class="card">
-            <div class="card-body">
-              <h5 class="card-title">{{ 'Name: ' + patient.name }}</h5>
-              <p class="card-text">{{ 'Age: ' + patient.age }}</p>
-              <p class="card-text">{{ 'Blood Group: ' + patient.blood_group }}</p>
-              <p class="card-text">{{ 'Check Date: ' + patient.check_datetime }}</p>
-              <p class="card-text">{{ 'Notes: ' + patient.notes }}</p>
-              <p class="card-text">{{ 'Status: ' + patient.status }}</p>
-            </div>
-          </div>
+  <app-ng-table
+    [rows]="filteredPatients()"
+    [columns]="columns"
+    [grid]="isGrid()"
+    [pagination]="pagination()"
+    (next)="nextPage()"
+    (prev)="prevPage()"
+  >
+    <ng-template #actions let-patient>
+      <div class="row g-2 justify-content-end align-items-center">
+        <div class="col-auto">
+          <a [routerLink]="['/patients', patient.id]">View</a>
         </div>
-      }
-    </div>
-  }
+        <div class="col-auto">
+          <button
+            type="button"
+            (click)="openEditModal(patient)"
+            class="btn btn-sm btn-outline-primary"
+          >
+            Edit
+          </button>
+        </div>
+        <div class="col-auto">
+          <button
+            type="button"
+            (click)="confirmDelete(patient)"
+            class="btn btn-sm btn-outline-danger"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    </ng-template>
+  </app-ng-table>
 </div>
 
 @if (showFormModal()) {
-  <div class="modal d-block shadow-lg" role="dialog" (click)="closeFormModal()">
+  <div
+    class="modal fade show d-block"
+    tabindex="-1"
+    role="dialog"
+    style="background: rgba(0, 0, 0, 0.5)"
+    (click)="closeFormModal()"
+  >
     <div class="modal-dialog modal-dialog-centered" (click)="$event.stopPropagation()">
       <div class="modal-content">
-        <div class="modal-header bg-primary text-white small">
+        <div class="modal-header">
           <h5 class="modal-title">{{ editingPatient() ? 'Edit Patient' : 'Add Patient' }}</h5>
           <button
             type="button"
