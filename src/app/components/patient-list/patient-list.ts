@@ -23,6 +23,11 @@ export class PatientList {
   constructor() {
     effect((onCleanUp) => {
       let id: number;
+      let isFirstRun = true;
+      if (isFirstRun) {
+        isFirstRun = false;
+        return;
+      }
       const term = this.searchTerm();
       onCleanUp(() => clearTimeout(id));
       id = setTimeout(() => {

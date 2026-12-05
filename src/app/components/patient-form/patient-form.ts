@@ -23,13 +23,23 @@ export class PatientForm implements OnInit {
   isSubmiting = signal<boolean>(false);
   error = signal<string | null>(null);
 
+  private toLocalDatetimeInput(utcIso: string): string {
+    const normalized = utcIso.endsWith('Z') || utcIso.includes('+') ? utcIso : `${utcIso}Z`;
+    const date = new Date(normalized);
+    if (Number.isNaN(date.getTime())) return utcIso.slice(0, 16);
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  }
+
   ngOnInit(): void {
     if (this.patient) {
       this.form.patchValue({
         name: this.patient.name,
         age: this.patient.age,
         blood_group: this.patient.blood_group ?? '',
-        check_datetime: this.patient.check_datetime ? this.patient.check_datetime.slice(0, 16) : '',
+        check_datetime: this.patient.check_datetime
+          ? this.toLocalDatetimeInput(this.patient.check_datetime)
+          : '',
         notes: this.patient.notes ?? '',
       });
     }

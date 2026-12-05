@@ -1,0 +1,11 @@
+<nav class="navbar border-bottom py-2">
+  <div class="container">
+    <div class="d-flex justify-content-end fw-bold col-12">
+      <div class="d-flex gap-3">
+        <span>Pending: {{ statusCount().pending }}</span>
+        <span>Checked: {{ statusCount().checked }}</span>
+        <span>Failed: {{ statusCount().failed }}</span>
+      </div>
+    </div>
+  </div>
+</nav>
