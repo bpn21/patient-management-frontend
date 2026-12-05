@@ -1,10 +1,11 @@
-import { Component, inject, signal, OnInit, computed } from '@angular/core';
+import { Component, inject, signal, OnInit, computed, TemplateRef, viewChild } from '@angular/core';
 import { Patient, PatientService } from '../../services/patient.service';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { PatientForm } from '../patient-form/patient-form';
 import { NgTable, NgTableColumn } from '../ng-table/ng-table';
 import { NgBtn } from '../ng-btn/ng-btn';
+import { NgbModal, NgbModalConfig } from '@ng-bootstrap/ng-bootstrap/modal';
 
 @Component({
   selector: 'app-patient-list',
@@ -16,6 +17,15 @@ export class PatientList implements OnInit {
   private patientService = inject(PatientService);
   readonly perPaze = 5;
   readonly pagination = this.patientService.pagination;
+
+  private readonly modalService = inject(NgbModal);
+  deleteModal = viewChild.required<TemplateRef<any>>('deleteModal');
+
+  constructor() {
+    const config = inject(NgbModalConfig);
+    config.backdrop = 'static';
+    config.keyboard = false;
+  }
 
   columns: NgTableColumn[] = [
     { name: 'id', label: 'ID', field: 'id' },
@@ -29,6 +39,7 @@ export class PatientList implements OnInit {
   searchTerm = signal('');
   showFormModal = signal(false);
   editingPatient = signal<Patient | null>(null);
+  deletingPatient = signal<Patient | null>(null);
   tableLayout = signal<'table' | 'grid'>(
     localStorage.getItem('tableLayout') === 'grid' ? 'grid' : 'table',
   );
@@ -73,9 +84,14 @@ export class PatientList implements OnInit {
 
   confirmDelete(patient: Patient): void {
     if (patient.id == null) return;
-    if (confirm(`Delete patient "${patient.name}"?`)) {
-      this.deletePatient(patient.id);
-    }
+    this.deletingPatient.set(patient);
+    this.modalService.open(this.deleteModal(), { centered: true }).result.then(
+      () => {
+        this.deletePatient(patient.id!);
+        this.deletingPatient.set(null);
+      },
+      () => this.deletingPatient.set(null),
+    );
   }
 
   deletePatient(id: number): void {
