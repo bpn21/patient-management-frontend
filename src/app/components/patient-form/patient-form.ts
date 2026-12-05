@@ -40,13 +40,11 @@ export class PatientForm implements OnInit {
     blood_group: [''],
     check_datetime: ['', Validators.required],
     notes: '',
-    // status: ['Pending' as PatientStatus, [Validators.required]],
   });
 
   onSubmit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
-      // Validation makes forms as touched
       return;
     }
     this.isSubmiting.set(true);

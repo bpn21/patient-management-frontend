@@ -27,9 +27,17 @@ export class PatientList implements OnInit {
   ];
 
   searchTerm = signal('');
-  isGrid = signal(false);
   showFormModal = signal(false);
   editingPatient = signal<Patient | null>(null);
+  tableLayout = signal<'table' | 'grid'>(
+    localStorage.getItem('tableLayout') === 'grid' ? 'grid' : 'table',
+  );
+
+  toggleLayout(): void {
+    const newValue = this.tableLayout() === 'table' ? 'grid' : 'table';
+    this.tableLayout.set(newValue);
+    localStorage.setItem('tableLayout', newValue);
+  }
 
   filteredPatients = computed(() => {
     const term = this.searchTerm().trim().toLowerCase();

@@ -10,7 +10,7 @@
       />
     </div>
     <div class="col-auto">
-      <app-ng-btn [label]="isGrid() ? 'Table' : 'Grid'" (click)="isGrid.set(!isGrid())" />
+      <app-ng-btn [label]="tableLayout() === 'table' ? 'Grid' : 'Table'" (click)="toggleLayout()" />
     </div>
     <div class="col-12 col-sm-6 col-md-3">
       <div class="input-group">
@@ -22,7 +22,7 @@
   <app-ng-table
     [rows]="filteredPatients()"
     [columns]="columns"
-    [grid]="isGrid()"
+    [grid]="tableLayout() === 'grid'"
     [pagination]="pagination()"
     (next)="nextPage()"
     (prev)="prevPage()"
