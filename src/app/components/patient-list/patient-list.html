@@ -1,6 +1,6 @@
 <div class="container my-4">
   <div class="row g-2 align-items-center mb-3">
-    <div class="col-md">
+    <div class="col-6 col-sm-auto order-1">
       <app-ng-btn
         label="Add Patient"
         [outline]="false"
@@ -9,13 +9,13 @@
         (click)="openAddModal()"
       />
     </div>
-    <div class="col-auto">
-      <app-ng-btn [label]="tableLayout() === 'table' ? 'Grid' : 'Table'" (click)="toggleLayout()" />
-    </div>
-    <div class="col-12 col-sm-6 col-md-3">
+    <div class="col-12 col-sm col-md-4 col-lg-3 ms-sm-auto order-3 order-sm-2">
       <div class="input-group">
         <input type="text" class="form-control" placeholder="Search" [(ngModel)]="searchTerm" />
       </div>
+    </div>
+    <div class="col-6 col-sm-auto text-end order-2 order-sm-3">
+      <app-ng-btn [label]="tableLayout() === 'table' ? 'Grid' : 'Table'" (click)="toggleLayout()" />
     </div>
   </div>
 
