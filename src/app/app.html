@@ -1,3 +1,10 @@
 <main>
-  <router-outlet/>
+  <router-outlet />
 </main>
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1200">
+  @for (toast of toastService.toasts(); track toast) {
+    <ngb-toast [class]="toast.classname" [autohide]="true" [delay]="toast.delay ?? 3000">
+      {{ toast.message }}
+    </ngb-toast>
+  }
+</div>

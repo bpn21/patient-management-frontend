@@ -2,7 +2,7 @@ import { Component, EventEmitter, inject, Input, OnInit, Output, signal } from '
 import { Patient, PatientPayload, PatientService } from '../../services/patient.service';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgBtn } from '../../components/ng-btn/ng-btn';
-
+import { ToastService } from './../../services/toast.service';
 @Component({
   selector: 'app-patient-form',
   imports: [ReactiveFormsModule, FormsModule, NgBtn],
@@ -13,6 +13,8 @@ import { NgBtn } from '../../components/ng-btn/ng-btn';
 export class PatientForm implements OnInit {
   private fb = inject(FormBuilder);
   private patientService = inject(PatientService);
+
+  constructor(private toastService: ToastService) {}
 
   @Input() patient: Patient | null = null;
   @Output() saved = new EventEmitter<void>();

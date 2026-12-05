@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnInit, computed, TemplateRef, viewChild } from '@angular/core';
+import { Component, inject, signal, effect, computed, TemplateRef, viewChild } from '@angular/core';
 import { Patient, PatientService } from '../../services/patient.service';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -13,19 +13,29 @@ import { NgbModal, NgbModalConfig } from '@ng-bootstrap/ng-bootstrap/modal';
   templateUrl: './patient-list.html',
   styleUrl: './patient-list.scss',
 })
-export class PatientList implements OnInit {
+export class PatientList {
   private patientService = inject(PatientService);
   readonly perPaze = 5;
   readonly pagination = this.patientService.pagination;
 
   private readonly modalService = inject(NgbModal);
-  deleteModal = viewChild.required<TemplateRef<any>>('deleteModal');
 
   constructor() {
-    const config = inject(NgbModalConfig);
-    config.backdrop = 'static';
-    config.keyboard = false;
+    effect((onCleanUp) => {
+      let id: number;
+      const term = this.searchTerm();
+      onCleanUp(() => clearTimeout(id));
+      id = setTimeout(() => {
+        this.patientService.loadPatients(term, null, this.perPaze, 'next').subscribe();
+      }, 500);
+    });
   }
+
+  ngOnAfterInit(): void {
+    this.patientService.loadPatients(this.searchTerm(), null, this.perPaze, 'next').subscribe();
+  }
+
+  deleteModal = viewChild.required<TemplateRef<any>>('deleteModal');
 
   columns: NgTableColumn[] = [
     { name: 'id', label: 'ID', field: 'id' },

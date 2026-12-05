@@ -95,7 +95,9 @@
     Are you sure you want to delete <strong>{{ deletingPatient()?.name }}</strong>?
   </div>
   <div class="modal-footer">
-    <button type="button" class="btn btn-outline-secondary" (click)="modal.dismiss()">Cancel</button>
+    <button type="button" class="btn btn-outline-secondary" (click)="modal.dismiss()">
+      Cancel
+    </button>
     <button type="button" class="btn btn-danger" (click)="modal.close()">Delete</button>
   </div>
 </ng-template>
