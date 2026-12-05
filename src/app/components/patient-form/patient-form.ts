@@ -1,10 +1,11 @@
 import { Component, EventEmitter, inject, Input, OnInit, Output, signal } from '@angular/core';
 import { Patient, PatientPayload, PatientService } from '../../services/patient.service';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { NgBtn } from '../../components/ng-btn/ng-btn';
 
 @Component({
   selector: 'app-patient-form',
-  imports: [ReactiveFormsModule, FormsModule],
+  imports: [ReactiveFormsModule, FormsModule, NgBtn],
   standalone: true, // does not belong to ngModule, manages its own dependencies via imports.
   templateUrl: './patient-form.html',
   styleUrl: './patient-form.scss',

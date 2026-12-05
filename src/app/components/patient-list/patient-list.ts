@@ -4,10 +4,11 @@ import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { PatientForm } from '../patient-form/patient-form';
 import { NgTable, NgTableColumn } from '../ng-table/ng-table';
+import { NgBtn } from '../ng-btn/ng-btn';
 
 @Component({
   selector: 'app-patient-list',
-  imports: [FormsModule, RouterLink, PatientForm, NgTable],
+  imports: [FormsModule, RouterLink, PatientForm, NgTable, NgBtn],
   templateUrl: './patient-list.html',
   styleUrl: './patient-list.scss',
 })

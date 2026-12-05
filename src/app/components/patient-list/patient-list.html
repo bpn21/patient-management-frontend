@@ -1,12 +1,16 @@
 <div class="container my-4">
   <div class="row g-2 align-items-center mb-3">
     <div class="col-md">
-      <button type="button" class="btn btn-primary" (click)="openAddModal()">Add Patient</button>
+      <app-ng-btn
+        label="Add Patient"
+        [outline]="false"
+        [rounded]="true"
+        color="btn-primary"
+        (click)="openAddModal()"
+      />
     </div>
     <div class="col-auto">
-      <button type="button" class="btn btn-outline-secondary" (click)="isGrid.set(!isGrid())">
-        {{ isGrid() ? 'Table' : 'Grid' }}
-      </button>
+      <app-ng-btn [label]="isGrid() ? 'Table' : 'Grid'" (click)="isGrid.set(!isGrid())" />
     </div>
     <div class="col-12 col-sm-6 col-md-3">
       <div class="input-group">
