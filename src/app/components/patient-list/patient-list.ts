@@ -1,6 +1,6 @@
 import { Component, inject, signal, effect, computed, TemplateRef, viewChild } from '@angular/core';
 import { PatientService } from '../../services/patient.service';
-import { NgTableColumn, Patient } from '../../models/model';
+import { NgTableColumn, Patient, PatientPayload } from '../../models/model';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { PatientForm } from '../patient-form/patient-form';
@@ -22,24 +22,45 @@ export class PatientList {
   private readonly modalService = inject(NgbModal);
 
   bulkAdditionModal = viewChild.required<TemplateRef<any>>('bulkAdditionModal');
+  bulkJson = signal('');
+  bulkError = signal<string | null>(null);
 
   openBulkAdditionModal(): void {
+    this.bulkJson.set('');
+    this.bulkError.set(null);
     this.modalService.open(this.bulkAdditionModal(), { centered: true });
   }
 
   constructor() {
+    let isFirstRun = true;
     effect((onCleanUp) => {
-      let id: number;
-      let isFirstRun = true;
+      const term = this.searchTerm();
       if (isFirstRun) {
         isFirstRun = false;
         return;
       }
-      const term = this.searchTerm();
-      onCleanUp(() => clearTimeout(id));
-      id = setTimeout(() => {
+      const id = setTimeout(() => {
         this.patientService.loadPatients(term, null, this.perPaze, 'next').subscribe();
       }, 500);
+      onCleanUp(() => clearTimeout(id));
+    });
+  }
+
+  uploadJson(modal: { close: () => void }): void {
+    this.bulkError.set(null);
+
+    const data = JSON.parse(this.bulkJson());
+    if (!Array.isArray(data)) {
+      this.bulkError.set('JSON must be an array of patients.');
+      return;
+    }
+
+    this.patientService.uploadPatients(data).subscribe({
+      next: () => {
+        modal.close();
+        this.patientService.loadPatients(this.searchTerm(), null, this.perPaze, 'next').subscribe();
+      },
+      error: (err) => this.bulkError.set(err.message || 'Failed to upload patients.'),
     });
   }
 

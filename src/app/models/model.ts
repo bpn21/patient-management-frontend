@@ -39,3 +39,13 @@ export interface Toast {
   classname: string;
   delay?: number;
 }
+
+export interface BatchUploadFailedItem {
+  item: unknown;
+  reason: string;
+}
+
+export interface BatchUploadResponse {
+  success: Patient[];
+  failed: BatchUploadFailedItem[];
+}

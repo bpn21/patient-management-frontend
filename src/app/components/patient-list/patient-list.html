@@ -1,12 +1,23 @@
 <div class="container my-4">
   <div class="row g-2 align-items-center mb-3">
-    <div class="col-6 col-sm-auto order-1">
+    <div class="col-3 col-sm-auto order-1">
       <app-ng-btn
         label="Add Patient"
         [outline]="false"
         [rounded]="true"
+        [size]="'sm'"
         color="btn-primary"
         (click)="openAddModal()"
+      />
+    </div>
+    <div class="col-3 col-sm-auto order-1">
+      <app-ng-btn
+        label="Upload Json"
+        [outline]="false"
+        [size]="'sm'"
+        [rounded]="true"
+        color="btn-primary"
+        (click)="openBulkAdditionModal()"
       />
     </div>
     <div class="col-12 col-sm col-md-4 col-lg-3 ms-sm-auto order-3 order-sm-2">
@@ -15,7 +26,11 @@
       </div>
     </div>
     <div class="col-6 col-sm-auto text-end order-2 order-sm-3">
-      <app-ng-btn [label]="tableLayout() === 'table' ? 'Grid' : 'Table'" (click)="toggleLayout()" />
+      <app-ng-btn
+        [size]="'sm'"
+        [label]="tableLayout() === 'table' ? 'Grid' : 'Table'"
+        (click)="toggleLayout()"
+      />
     </div>
   </div>
 
@@ -87,6 +102,7 @@
 }
 
 <ng-template #deleteModal let-modal>
+  <!-- <app-ng-confirm-delete></app-ng-confirm-delete> -->
   <div class="modal-header">
     <h5 class="modal-title">Confirm Delete</h5>
     <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
@@ -99,5 +115,32 @@
       Cancel
     </button>
     <button type="button" class="btn btn-danger" (click)="modal.close()">Delete</button>
+  </div>
+</ng-template>
+<ng-template #bulkAdditionModal let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title">Bulk Add Patients</h5>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body">
+    @if (bulkError()) {
+      <div class="alert alert-danger py-2">{{ bulkError() }}</div>
+    }
+    <textarea
+      class="form-control"
+      rows="8"
+      [(ngModel)]="bulkJson"
+      placeholder='[{"name": "John", "age": 30, "check_datetime": "2026-12-06T10:00"}]'
+    ></textarea>
+    <div class="mt-2 text-end">
+      <app-ng-btn
+        label="Upload Json"
+        [outline]="false"
+        [rounded]="true"
+        [size]="'sm'"
+        color="btn-primary"
+        (click)="uploadJson(modal)"
+      />
+    </div>
   </div>
 </ng-template>
