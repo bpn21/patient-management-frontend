@@ -1,11 +1,11 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, contentChild, input, output, TemplateRef } from '@angular/core';
 import { NgTableColumn, NgTablePagination } from '../../models/model';
-
+import { NgBtn } from '../ng-btn/ng-btn';
 @Component({
   selector: 'app-ng-table',
   standalone: true,
-  imports: [NgTemplateOutlet],
+  imports: [NgTemplateOutlet, NgBtn],
   templateUrl: './ng-table.html',
   styleUrl: './ng-table.scss',
 })

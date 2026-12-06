@@ -58,26 +58,12 @@
 }
 
 <nav aria-label="Table pagination" class="mt-3">
-  <ul class="pagination justify-content-end mb-0">
+  <ul class="pagination gap-2 justify-content-end mb-0">
     <li class="page-item" [class.disabled]="!pagination().has_prev">
-      <button
-        class="page-link"
-        type="button"
-        [disabled]="!pagination().has_prev"
-        (click)="prev.emit()"
-      >
-        Previous
-      </button>
+      <app-ng-btn [disabled]="!pagination().has_prev" (click)="prev.emit()" label="Previous" />
     </li>
     <li class="page-item" [class.disabled]="!pagination().has_next">
-      <button
-        class="page-link"
-        type="button"
-        [disabled]="!pagination().has_next"
-        (click)="next.emit()"
-      >
-        Next
-      </button>
+      <app-ng-btn [disabled]="!pagination().has_next" (click)="next.emit()" label="Next" />
     </li>
   </ul>
 </nav>
