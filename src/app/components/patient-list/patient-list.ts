@@ -7,6 +7,7 @@ import { PatientForm } from '../patient-form/patient-form';
 import { NgTable } from '../ng-table/ng-table';
 import { NgBtn } from '../ng-btn/ng-btn';
 import { NgbModal, NgbModalConfig } from '@ng-bootstrap/ng-bootstrap/modal';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-patient-list',
@@ -25,6 +26,7 @@ export class PatientList {
   bulkAdditionModal = viewChild.required<TemplateRef<any>>('bulkAdditionModal');
   bulkJson = signal('');
   bulkError = signal<string | null>(null);
+  isLoading = signal(false);
 
   openBulkAdditionModal(): void {
     this.bulkJson.set('');
@@ -111,7 +113,22 @@ export class PatientList {
   });
 
   ngOnInit(): void {
-    this.patientService.loadPatients(this.searchTerm(), null, this.perPaze, 'next').subscribe();
+    this.isLoading.set(true);
+    this.patientService
+      .loadPatients(this.searchTerm(), null, this.perPaze, 'next')
+      .pipe(
+        finalize(() => {
+          this.isLoading.set(false);
+        }),
+      )
+      .subscribe({
+        next: () => {
+          this.isLoading.set(false);
+        },
+        error: (err) => {
+          this.isLoading.set(false);
+        },
+      });
   }
 
   nextPage(): void {

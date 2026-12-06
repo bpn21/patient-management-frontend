@@ -1,1 +1,6 @@
-<button type="button" [disabled]="disabled" [class]="btnClass()">{{ label }}</button>
+<button type="button" [disabled]="disabled" [class]="btnClass()">
+  @if (loading) {
+    <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"> </span>
+  }
+  {{ label }}
+</button>

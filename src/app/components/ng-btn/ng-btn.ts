@@ -16,6 +16,7 @@ export class NgBtn {
   @Input() type: string = 'button';
   @Input() icon = '';
   @Input() customClass = '';
+  @Input() loading: boolean = false;
 
   btnClass(): string {
     const variant = this.outline ? this.color.replace('btn-', 'btn-outline-') : this.color;

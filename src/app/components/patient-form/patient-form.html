@@ -59,10 +59,12 @@
       label="Cancel"
       (click)="cancelled.emit()"
     ></app-ng-btn>
+
     <app-ng-btn
       [size]="'sm'"
       [label]="isSubmiting() ? 'Saving...' : patient ? 'Update' : 'Submit'"
       [disabled]="isSubmiting()"
+      [loading]="isSubmiting()"
       (click)="onSubmit()"
     ></app-ng-btn>
   </div>

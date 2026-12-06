@@ -1,64 +1,71 @@
 <div class="container my-4">
-  <div class="row g-2 align-items-center mb-3">
-    <div class="col-3 col-sm-auto order-1">
-      <app-ng-btn
-        label="Add Patient"
-        [outline]="false"
-        [rounded]="true"
-        [size]="'sm'"
-        color="btn-primary"
-        (click)="openAddModal()"
-      />
-    </div>
-    <div class="col-3 col-sm-auto order-1">
-      <app-ng-btn
-        label="Upload Json"
-        [outline]="false"
-        [size]="'sm'"
-        [rounded]="true"
-        color="btn-primary"
-        (click)="openBulkAdditionModal()"
-      />
-    </div>
-    <div class="col-12 col-sm col-md-4 col-lg-3 ms-sm-auto order-3 order-sm-2">
-      <div class="input-group">
-        <input type="text" class="form-control" placeholder="Search" [(ngModel)]="searchTerm" />
+  @if (isLoading()) {
+    <div class="d-flex justify-content-center align-items-center w-100" style="height: 80vh">
+      <div class="spinner-border" role="status">
+        <span class="sr-only"></span>
       </div>
     </div>
-    <div class="col-6 col-sm-auto text-end order-2 order-sm-3">
-      <app-ng-btn
-        [size]="'sm'"
-        [label]="tableLayout() === 'table' ? 'Grid' : 'Table'"
-        (click)="toggleLayout()"
-      />
-    </div>
-  </div>
-
-  <app-ng-table
-    [rows]="filteredPatients()"
-    [columns]="columns"
-    [grid]="tableLayout() === 'grid'"
-    [pagination]="pagination()"
-    (next)="nextPage()"
-    (prev)="prevPage()"
-  >
-    <ng-template #actions let-patient>
-      <div class="d-flex gap-1 justify-content-end">
-        <app-ng-btn [size]="'sm'" label="View" (click)="viewPatient(patient)"></app-ng-btn>
-        <div class="col-auto">
-          <app-ng-btn [size]="'sm'" label="Edit" (click)="openEditModal(patient)"></app-ng-btn>
-        </div>
-        <div class="col-auto">
-          <app-ng-btn
-            [size]="'sm'"
-            label="Delete"
-            color="btn-danger"
-            (click)="confirmDelete(patient)"
-          />
+  } @else {
+    <div class="row g-2 align-items-center mb-3">
+      <div class="col-3 col-sm-auto order-1">
+        <app-ng-btn
+          label="Add Patient"
+          [outline]="false"
+          [rounded]="true"
+          [size]="'sm'"
+          color="btn-primary"
+          (click)="openAddModal()"
+        />
+      </div>
+      <div class="col-3 col-sm-auto order-1">
+        <app-ng-btn
+          label="Upload Json"
+          [outline]="false"
+          [size]="'sm'"
+          [rounded]="true"
+          color="btn-primary"
+          (click)="openBulkAdditionModal()"
+        />
+      </div>
+      <div class="col-12 col-sm col-md-4 col-lg-3 ms-sm-auto order-3 order-sm-2">
+        <div class="input-group">
+          <input type="text" class="form-control" placeholder="Search" [(ngModel)]="searchTerm" />
         </div>
       </div>
-    </ng-template>
-  </app-ng-table>
+      <div class="col-6 col-sm-auto text-end order-2 order-sm-3">
+        <app-ng-btn
+          [size]="'sm'"
+          [label]="tableLayout() === 'table' ? 'Grid' : 'Table'"
+          (click)="toggleLayout()"
+        />
+      </div>
+    </div>
+    <app-ng-table
+      [rows]="filteredPatients()"
+      [columns]="columns"
+      [grid]="tableLayout() === 'grid'"
+      [pagination]="pagination()"
+      (next)="nextPage()"
+      (prev)="prevPage()"
+    >
+      <ng-template #actions let-patient>
+        <div class="d-flex gap-1 justify-content-end">
+          <app-ng-btn [size]="'sm'" label="View" (click)="viewPatient(patient)"></app-ng-btn>
+          <div class="col-auto">
+            <app-ng-btn [size]="'sm'" label="Edit" (click)="openEditModal(patient)"></app-ng-btn>
+          </div>
+          <div class="col-auto">
+            <app-ng-btn
+              [size]="'sm'"
+              label="Delete"
+              color="btn-danger"
+              (click)="confirmDelete(patient)"
+            />
+          </div>
+        </div>
+      </ng-template>
+    </app-ng-table>
+  }
 </div>
 
 @if (showFormModal()) {
