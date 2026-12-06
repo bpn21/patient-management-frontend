@@ -102,8 +102,10 @@ export class PatientService {
       tap(({ status, body }) => {
         if (status == 200 && body) {
           this.toastService.success('Patient updated successfully');
+          this.patientsSignal.update((list) =>
+            list.map((patient) => (patient.id === body.id ? body : patient)),
+          );
         }
-        this.patientsSignal.update((p) => p.map((body) => (body.id === body.id ? body : body)));
       }),
       map((res) => res.body!),
       catchError(this.handleError),
