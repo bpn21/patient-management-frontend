@@ -1,6 +1,7 @@
 import { Component, EventEmitter, inject, Input, OnInit, Output, signal } from '@angular/core';
 import { PatientService } from '../../services/patient.service';
 import { Patient, PatientPayload } from '../../models/model';
+import { toLocalDatetimeInput } from '../../utils/datetime.util';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgBtn } from '../../components/ng-btn/ng-btn';
 import { ToastService } from './../../services/toast.service';
@@ -24,14 +25,6 @@ export class PatientForm implements OnInit {
   isSubmiting = signal<boolean>(false);
   error = signal<string | null>(null);
 
-  private toLocalDatetimeInput(utcIso: string): string {
-    const normalized = utcIso.endsWith('Z') || utcIso.includes('+') ? utcIso : `${utcIso}Z`;
-    const date = new Date(normalized);
-    if (Number.isNaN(date.getTime())) return utcIso.slice(0, 16);
-    const pad = (n: number) => String(n).padStart(2, '0');
-    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
-  }
-
   ngOnInit(): void {
     if (this.patient) {
       this.form.patchValue({
@@ -39,7 +32,7 @@ export class PatientForm implements OnInit {
         age: this.patient.age,
         blood_group: this.patient.blood_group ?? '',
         check_datetime: this.patient.check_datetime
-          ? this.toLocalDatetimeInput(this.patient.check_datetime)
+          ? toLocalDatetimeInput(this.patient.check_datetime)
           : '',
         notes: this.patient.notes ?? '',
       });
@@ -66,6 +59,7 @@ export class PatientForm implements OnInit {
     const raw = this.form.getRawValue();
     const payload = {
       ...raw,
+      check_datetime: new Date(raw.check_datetime).toISOString(),
       blood_group: raw.blood_group || null,
       notes: raw.notes || null,
     };

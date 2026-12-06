@@ -4,6 +4,7 @@ import { Patient } from '../../models/model';
 import { DatePipe, Location, NgClass } from '@angular/common';
 import { inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { parseUtcDate } from '../../utils/datetime.util';
 @Component({
   selector: 'app-patient-detail',
   imports: [DatePipe, NgClass],
@@ -12,6 +13,7 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class PatientDetail implements OnInit {
   patient = signal<Patient | null>(null);
+  parseUtcDate = parseUtcDate;
   private route = inject(ActivatedRoute);
   private location = inject(Location);
   constructor(private patientService: PatientService) {}
