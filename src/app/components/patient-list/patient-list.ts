@@ -1,7 +1,7 @@
 import { Component, inject, signal, effect, computed, TemplateRef, viewChild } from '@angular/core';
 import { PatientService } from '../../services/patient.service';
 import { NgTableColumn, Patient, PatientPayload } from '../../models/model';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { PatientForm } from '../patient-form/patient-form';
 import { NgTable } from '../ng-table/ng-table';
@@ -20,6 +20,7 @@ export class PatientList {
   readonly pagination = this.patientService.pagination;
 
   private readonly modalService = inject(NgbModal);
+  private readonly router = inject(Router);
 
   bulkAdditionModal = viewChild.required<TemplateRef<any>>('bulkAdditionModal');
   bulkJson = signal('');
@@ -44,6 +45,10 @@ export class PatientList {
       }, 500);
       onCleanUp(() => clearTimeout(id));
     });
+  }
+
+  viewPatient(patient: Patient): void {
+    this.router.navigate(['/patients', patient.id]);
   }
 
   uploadJson(modal: { close: () => void }): void {

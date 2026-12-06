@@ -53,8 +53,14 @@
     <textarea class="form-control" name="" id="" formControlName="notes"></textarea>
   </div>
   <div class="col-12 d-flex gap-2 justify-content-end">
-    <app-ng-btn [outline]="true" label="Cancel" (click)="cancelled.emit()"></app-ng-btn>
     <app-ng-btn
+      [size]="'sm'"
+      [outline]="true"
+      label="Cancel"
+      (click)="cancelled.emit()"
+    ></app-ng-btn>
+    <app-ng-btn
+      [size]="'sm'"
       [label]="isSubmiting() ? 'Saving...' : patient ? 'Update' : 'Submit'"
       [disabled]="isSubmiting()"
       (click)="onSubmit()"

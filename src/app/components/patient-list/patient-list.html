@@ -43,27 +43,18 @@
     (prev)="prevPage()"
   >
     <ng-template #actions let-patient>
-      <div class="row g-2 justify-content-end align-items-center">
+      <div class="d-flex gap-1 justify-content-end">
+        <app-ng-btn [size]="'sm'" label="View" (click)="viewPatient(patient)"></app-ng-btn>
         <div class="col-auto">
-          <a [routerLink]="['/patients', patient.id]">View</a>
+          <app-ng-btn [size]="'sm'" label="Edit" (click)="openEditModal(patient)"></app-ng-btn>
         </div>
         <div class="col-auto">
-          <button
-            type="button"
-            (click)="openEditModal(patient)"
-            class="btn btn-sm btn-outline-primary"
-          >
-            Edit
-          </button>
-        </div>
-        <div class="col-auto">
-          <button
-            type="button"
+          <app-ng-btn
+            [size]="'sm'"
+            label="Delete"
+            color="btn-danger"
             (click)="confirmDelete(patient)"
-            class="btn btn-sm btn-outline-danger"
-          >
-            Delete
-          </button>
+          />
         </div>
       </div>
     </ng-template>
