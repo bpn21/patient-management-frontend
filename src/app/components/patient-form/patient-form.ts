@@ -1,5 +1,6 @@
 import { Component, EventEmitter, inject, Input, OnInit, Output, signal } from '@angular/core';
-import { Patient, PatientPayload, PatientService } from '../../services/patient.service';
+import { PatientService } from '../../services/patient.service';
+import { Patient, PatientPayload } from '../../models/model';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgBtn } from '../../components/ng-btn/ng-btn';
 import { ToastService } from './../../services/toast.service';

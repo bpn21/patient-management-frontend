@@ -3,33 +3,11 @@ import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http'
 import { environment } from '../../environments/environment';
 import { Observable, tap, map, catchError, throwError } from 'rxjs';
 import { ToastService } from './toast.service';
+import { Patient, PatientPayload, PatientResponse } from '../models/model';
 
 // }No, pipe and tap are not required to set data in a signal. They are just a clean convenience pattern when your service returns an RxJS Observable to a component.
 
 // You can set a signal anywhere—including inside .subscribe()—just like u
-export type PatientStatus = 'Pending' | 'Checked' | 'Failed';
-export interface PatientResponse {
-  items: Patient[];
-  next_cursor: number | null;
-  prev_cursor: number | null;
-  has_next: boolean;
-  has_prev: boolean;
-}
-
-export interface Patient {
-  id?: number;
-  name: string;
-  age: number;
-  blood_group?: string | null;
-  check_datetime: string;
-  notes?: string | null;
-  status?: PatientStatus;
-  created_at?: string;
-  updated_at?: string;
-}
-
-export type PatientPayload = Omit<Patient, 'id' | 'status' | 'created_at' | 'updated_at'>;
-
 @Injectable({
   providedIn: 'root',
 })

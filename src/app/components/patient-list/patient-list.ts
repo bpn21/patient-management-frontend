@@ -1,9 +1,10 @@
 import { Component, inject, signal, effect, computed, TemplateRef, viewChild } from '@angular/core';
-import { Patient, PatientService } from '../../services/patient.service';
+import { PatientService } from '../../services/patient.service';
+import { NgTableColumn, Patient } from '../../models/model';
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { PatientForm } from '../patient-form/patient-form';
-import { NgTable, NgTableColumn } from '../ng-table/ng-table';
+import { NgTable } from '../ng-table/ng-table';
 import { NgBtn } from '../ng-btn/ng-btn';
 import { NgbModal, NgbModalConfig } from '@ng-bootstrap/ng-bootstrap/modal';
 
@@ -19,6 +20,12 @@ export class PatientList {
   readonly pagination = this.patientService.pagination;
 
   private readonly modalService = inject(NgbModal);
+
+  bulkAdditionModal = viewChild.required<TemplateRef<any>>('bulkAdditionModal');
+
+  openBulkAdditionModal(): void {
+    this.modalService.open(this.bulkAdditionModal(), { centered: true });
+  }
 
   constructor() {
     effect((onCleanUp) => {

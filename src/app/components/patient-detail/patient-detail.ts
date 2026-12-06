@@ -1,5 +1,6 @@
 import { Component, signal, OnInit } from '@angular/core';
-import { Patient, PatientService } from '../../services/patient.service';
+import { PatientService } from '../../services/patient.service';
+import { Patient } from '../../models/model';
 import { DatePipe, Location, NgClass } from '@angular/common';
 import { inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
