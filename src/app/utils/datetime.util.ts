@@ -1,12 +1,15 @@
 export function parseUtcDate(value: string | null | undefined): Date | null {
   if (!value) return null;
-  const date = new Date(value.endsWith('Z') || value.includes('+') ? value : `${value}Z`);
-  return date;
+  return new Date(value + 'Z');
 }
 
 export function toLocalDatetimeInput(utcIso: string): string {
   const date = parseUtcDate(utcIso);
-  if (!date) return utcIso.slice(0, 16);
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+  if (!date) return '';
+  const year = date.getFullYear();
+  const month: string = String(date.getMonth() + 1).padStart(2, '0');
+  const hours: string = String(date.getHours()).padStart(2, '0');
+  const minutes: string = String(date.getMinutes()).padStart(2, '0');
+
+  return `${year}-${month}-${date.getDate()}T${date.getHours()}:${date.getMinutes()}`;
 }
