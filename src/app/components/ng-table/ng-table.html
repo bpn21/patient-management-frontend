@@ -15,7 +15,7 @@
         @for (row of rows(); track row.id) {
           <tr>
             @for (col of columns(); track col.name) {
-              <td>{{ row[col.field] }}</td>
+              <td>{{ col.format ? col.format(row[col.field], row) : row[col.field] }}</td>
             }
             @if (actionsTpl(); as tpl) {
               <td class="text-end">
@@ -39,7 +39,7 @@
             @for (col of columns(); track col.name) {
               <div class="mb-2">
                 <div class="text-muted small">{{ col.label }}</div>
-                <div>{{ row[col.field] }}</div>
+                <div>{{ col.format ? col.format(row[col.field], row) : row[col.field] }}</div>
               </div>
             }
             @if (actionsTpl(); as tpl) {

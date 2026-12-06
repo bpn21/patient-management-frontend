@@ -87,6 +87,7 @@ export class PatientList {
       name: 'check_datetime',
       label: 'Check Date',
       field: 'check_datetime',
+      format: (val) => (val ? toLocalDatetimeInput(val).replace('T', ' ') : ''),
     },
     { name: 'status', label: 'Status', field: 'status' },
   ];

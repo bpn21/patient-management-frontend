@@ -1,4 +1,4 @@
-<button type="button" [disabled]="disabled" [class]="btnClass()">
+<button type="button" [disabled]="disabled || loading" [class]="btnClass()">
   @if (loading) {
     <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"> </span>
   }

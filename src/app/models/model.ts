@@ -27,6 +27,7 @@ export interface NgTableColumn {
   label: string;
   field: string;
   align?: 'left' | 'center' | 'right';
+  format?: (value: string, row?: string) => string;
 }
 
 export interface NgTablePagination {
