@@ -10,6 +10,5 @@ export function toLocalDatetimeInput(utcIso: string): string {
   const month: string = String(date.getMonth() + 1).padStart(2, '0');
   const hours: string = String(date.getHours()).padStart(2, '0');
   const minutes: string = String(date.getMinutes()).padStart(2, '0');
-
-  return `${year}-${month}-${date.getDate()}T${date.getHours()}:${date.getMinutes()}`;
+  return `${year}-${month}-${hours}T${hours}:${minutes}`;
 }

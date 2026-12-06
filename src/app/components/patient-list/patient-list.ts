@@ -1,6 +1,7 @@
 import { Component, inject, signal, effect, computed, TemplateRef, viewChild } from '@angular/core';
 import { PatientService } from '../../services/patient.service';
 import { NgTableColumn, Patient, PatientPayload } from '../../models/model';
+import { toLocalDatetimeInput } from '../../utils/datetime.util';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { PatientForm } from '../patient-form/patient-form';
@@ -82,7 +83,11 @@ export class PatientList {
     { name: 'name', label: 'Name', field: 'name' },
     { name: 'age', label: 'Age', field: 'age' },
     { name: 'blood_group', label: 'Blood Group', field: 'blood_group' },
-    { name: 'check_datetime', label: 'Check Date', field: 'check_datetime' },
+    {
+      name: 'check_datetime',
+      label: 'Check Date',
+      field: 'check_datetime',
+    },
     { name: 'status', label: 'Status', field: 'status' },
   ];
 
