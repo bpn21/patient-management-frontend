@@ -63,12 +63,17 @@ export class PatientList {
       return;
     }
 
+    this.isUploading.set(true);
     this.patientService.uploadPatients(data).subscribe({
       next: () => {
+        this.isUploading.set(false);
         modal.close();
         this.patientService.loadPatients(this.searchTerm(), null, this.perPaze, 'next').subscribe();
       },
-      error: (err) => this.bulkError.set(err.message || 'Failed to upload patients.'),
+      error: (err) => {
+        this.isUploading.set(false);
+        this.bulkError.set(err.message || 'Failed to upload patients.');
+      },
     });
   }
 
@@ -96,6 +101,8 @@ export class PatientList {
   showFormModal = signal(false);
   editingPatient = signal<Patient | null>(null);
   deletingPatient = signal<Patient | null>(null);
+  isDeleting = signal(false);
+  isUploading = signal(false);
   tableLayout = signal<'table' | 'grid'>(
     localStorage.getItem('tableLayout') === 'grid' ? 'grid' : 'table',
   );
@@ -157,17 +164,24 @@ export class PatientList {
     if (patient.id == null) return;
     this.deletingPatient.set(patient);
     this.modalService.open(this.deleteModal(), { centered: true }).result.then(
-      () => {
-        this.deletePatient(patient.id!);
-        this.deletingPatient.set(null);
-      },
+      () => this.deletingPatient.set(null),
       () => this.deletingPatient.set(null),
     );
   }
 
-  deletePatient(id: number): void {
+  onConfirmDelete(modal: { close: () => void }): void {
+    const id = this.deletingPatient()?.id;
+    if (id == null || this.isDeleting()) return;
+    this.isDeleting.set(true);
     this.patientService.deletePatient(id).subscribe({
-      error: (err) => console.error('Failed to delete patient:', err),
+      next: () => {
+        this.isDeleting.set(false);
+        modal.close();
+      },
+      error: (err) => {
+        this.isDeleting.set(false);
+        console.error('Failed to delete patient:', err);
+      },
     });
   }
 

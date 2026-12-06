@@ -109,10 +109,21 @@
     Are you sure you want to delete <strong>{{ deletingPatient()?.name }}</strong>?
   </div>
   <div class="modal-footer">
-    <button type="button" class="btn btn-outline-secondary" (click)="modal.dismiss()">
-      Cancel
-    </button>
-    <button type="button" class="btn btn-danger" (click)="modal.close()">Delete</button>
+    <app-ng-btn
+      [size]="'sm'"
+      [outline]="true"
+      color="btn-secondary"
+      label="Cancel"
+      [disabled]="isDeleting()"
+      (click)="modal.dismiss()"
+    />
+    <app-ng-btn
+      [size]="'sm'"
+      color="btn-danger"
+      [label]="isDeleting() ? 'Deleting...' : 'Delete'"
+      [loading]="isDeleting()"
+      (click)="onConfirmDelete(modal)"
+    />
   </div>
 </ng-template>
 <ng-template #bulkAdditionModal let-modal>
@@ -132,11 +143,12 @@
     ></textarea>
     <div class="mt-2 text-end">
       <app-ng-btn
-        label="Upload Json"
+        [label]="isUploading() ? 'Uploading...' : 'Upload Json'"
         [outline]="false"
         [rounded]="true"
         [size]="'sm'"
         color="btn-primary"
+        [loading]="isUploading()"
         (click)="uploadJson(modal)"
       />
     </div>
