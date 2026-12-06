@@ -2,17 +2,17 @@ import { Component, inject, signal, effect, computed, TemplateRef, viewChild } f
 import { PatientService } from '../../services/patient.service';
 import { NgTableColumn, Patient, PatientPayload } from '../../models/model';
 import { toLocalDatetimeInput } from '../../utils/datetime.util';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { PatientForm } from '../patient-form/patient-form';
 import { NgTable } from '../ng-table/ng-table';
 import { NgBtn } from '../ng-btn/ng-btn';
-import { NgbModal, NgbModalConfig } from '@ng-bootstrap/ng-bootstrap/modal';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap/modal';
 import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-patient-list',
-  imports: [FormsModule, RouterLink, PatientForm, NgTable, NgBtn],
+  imports: [FormsModule, PatientForm, NgTable, NgBtn],
   templateUrl: './patient-list.html',
   styleUrl: './patient-list.scss',
 })
