@@ -55,6 +55,7 @@ export class PatientList {
   }
 
   uploadJson(modal: { close: () => void }): void {
+    if (this.isUploading()) return;
     this.bulkError.set(null);
 
     const data = JSON.parse(this.bulkJson());

@@ -49,6 +49,7 @@ export class PatientForm implements OnInit {
   });
 
   onSubmit(): void {
+    if (this.isSubmiting()) return;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
