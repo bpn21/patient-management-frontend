@@ -106,6 +106,7 @@ export class PatientList {
   tableLayout = signal<'table' | 'grid'>(
     localStorage.getItem('tableLayout') === 'grid' ? 'grid' : 'table',
   );
+  paginationLoading = signal<'next' | 'prev' | null>(null);
 
   toggleLayout(): void {
     const newValue = this.tableLayout() === 'table' ? 'grid' : 'table';
@@ -146,18 +147,26 @@ export class PatientList {
 
   nextPage(): void {
     const { has_next, next_cursor } = this.pagination();
-    if (!has_next || next_cursor == null) return;
+    if (!has_next || next_cursor == null || this.paginationLoading()) return;
+    this.paginationLoading.set('next');
     this.patientService
       .loadPatients(this.searchTerm(), next_cursor, this.perPaze, 'next')
-      .subscribe();
+      .subscribe({
+        next: () => this.paginationLoading.set(null),
+        error: () => this.paginationLoading.set(null),
+      });
   }
 
   prevPage(): void {
     const { has_prev, prev_cursor } = this.pagination();
-    if (!has_prev || prev_cursor == null) return;
+    if (!has_prev || prev_cursor == null || this.paginationLoading()) return;
+    this.paginationLoading.set('prev');
     this.patientService
       .loadPatients(this.searchTerm(), prev_cursor, this.perPaze, 'prev')
-      .subscribe();
+      .subscribe({
+        next: () => this.paginationLoading.set(null),
+        error: () => this.paginationLoading.set(null),
+      });
   }
 
   confirmDelete(patient: Patient): void {

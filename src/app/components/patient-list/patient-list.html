@@ -47,6 +47,8 @@
       [pagination]="pagination()"
       (next)="nextPage()"
       (prev)="prevPage()"
+      [nextLoading]="paginationLoading() === 'next'"
+      [prevLoading]="paginationLoading() === 'prev'"
     >
       <ng-template #actions let-patient>
         <div class="d-flex gap-1 justify-content-end">

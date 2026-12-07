@@ -15,6 +15,9 @@ export class NgTable {
   grid = input<boolean>(false);
   pagination = input<NgTablePagination>({ has_next: false, has_prev: false });
 
+  nextLoading = input<boolean>(false);
+  prevLoading = input<boolean>(false);
+
   next = output<void>();
   prev = output<void>();
 
