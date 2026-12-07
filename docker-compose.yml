@@ -1,0 +1,12 @@
+# Run: docker compose up
+services:
+  frontend:
+    build: .
+    container_name: frontend
+    ports:
+      - '4200:4200'
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: ng serve --host 0.0.0.0 --port 4200
+    restart: unless-stopped
