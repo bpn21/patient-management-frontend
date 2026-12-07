@@ -14,7 +14,6 @@ export class NgBtn {
   @Input() rounded: boolean = false;
   @Input() disabled: boolean = false;
   @Input() type: string = 'button';
-  @Input() icon = '';
   @Input() customClass = '';
   @Input() loading: boolean = false;
 

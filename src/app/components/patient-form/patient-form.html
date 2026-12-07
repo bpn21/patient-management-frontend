@@ -3,18 +3,24 @@
 }
 <form [formGroup]="form" (ngSubmit)="onSubmit()" class="row g-3">
   <div class="col-8">
-    <label for="name" class="small">Name</label>
+    <label for="name" class="small"
+      >Name
+      <span class="text-danger">*</span>
+    </label>
     <input
       formControlName="name"
       type="text"
       class="form-control"
       id="name"
-      placeholder="Bipin"
+      placeholder="Full name"
       [class.is-invalid]="form.controls.name.touched && form.controls.name.invalid"
     />
   </div>
   <div class="col-4">
-    <label for="age" class="small">Age</label>
+    <label for="age" class="small"
+      >Age
+      <span class="text-danger">* </span>
+    </label>
     <input
       formControlName="age"
       type="number"
@@ -38,7 +44,10 @@
     </select>
   </div>
   <div class="col-6">
-    <label for="" class="small">Check Date & Time</label>
+    <label for="" class="small"
+      >Check Date & Time
+      <span class="text-danger">*</span>
+    </label>
     <input
       type="datetime-local"
       class="form-control"

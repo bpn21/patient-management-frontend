@@ -19,8 +19,7 @@ export class PatientService {
     has_prev: false,
   });
   private handleError = (error: HttpErrorResponse): Observable<never> => {
-    const message =
-      error.error?.message || 'An error occurred while communicating with the server.';
+    const message = error.error?.message;
     return throwError(() => new Error(message));
   };
 
