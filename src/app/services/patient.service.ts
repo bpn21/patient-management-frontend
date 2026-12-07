@@ -107,7 +107,7 @@ export class PatientService {
 
         if (body) {
           this.pageCache.clear();
-          this.patientsSignal.update((list) => [body, ...list]);
+          this.patientsSignal.update((list) => [...list, body]);
         }
       }),
       map((res) => res.body!),
