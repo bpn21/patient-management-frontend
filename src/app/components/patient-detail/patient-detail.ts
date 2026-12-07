@@ -13,14 +13,22 @@ import { parseUtcDate } from '../../utils/datetime.util';
 })
 export class PatientDetail implements OnInit {
   patient = signal<Patient | null>(null);
+  notFound = signal(false);
   parseUtcDate = parseUtcDate;
   private route = inject(ActivatedRoute);
   private location = inject(Location);
   constructor(private patientService: PatientService) {}
 
   getPatient(id: number) {
-    this.patientService.getPatientId(id).subscribe((data: Patient) => {
-      this.patient.set(data);
+    this.notFound.set(false);
+    this.patientService.getPatientId(id).subscribe({
+      next: (data: Patient) => {
+        this.patient.set(data);
+      },
+      error: () => {
+        this.patient.set(null);
+        this.notFound.set(true);
+      },
     });
   }
 
