@@ -80,7 +80,7 @@ export class PatientService {
   }
 
   uploadPatients(patients: PatientPayload[]): Observable<BatchUploadResponse> {
-    return this.http.post<BatchUploadResponse>(`${this.baseUrl}/upload-json`, patients).pipe(
+    return this.http.post<BatchUploadResponse>(`${this.baseUrl}/upsert-batch`, patients).pipe(
       tap(({ success, failed }) => {
         if (success.length > 0) {
           const names = success.map((p) => p.name).join(', ');
