@@ -8,7 +8,8 @@ export function toLocalDatetimeInput(utcIso: string): string {
   if (!date) return '';
   const year = date.getFullYear();
   const month: string = String(date.getMonth() + 1).padStart(2, '0');
+  const day: string = String(date.getDate()).padStart(2, '0');
   const hours: string = String(date.getHours()).padStart(2, '0');
   const minutes: string = String(date.getMinutes()).padStart(2, '0');
-  return `${year}-${month}-${hours}T${hours}:${minutes}`;
+  return `${year}-${month}-${day}T${hours}:${minutes}`;
 }
