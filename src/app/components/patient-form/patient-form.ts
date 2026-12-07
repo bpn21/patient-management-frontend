@@ -41,8 +41,8 @@ export class PatientForm implements OnInit {
 
   isSubmitted = signal(false);
   form = this.fb.nonNullable.group({
-    name: ['', [Validators.required, Validators.minLength(2)]],
-    age: [0, [Validators.required, Validators.min(0), Validators.max(130)]],
+    name: ['', [Validators.required]],
+    age: [0, [Validators.required]],
     blood_group: [''],
     check_datetime: ['', Validators.required],
     notes: '',
